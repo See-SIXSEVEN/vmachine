@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="100" height="120">
+  <defs>
+    <linearGradient id="teaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="bobaGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.4)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.15)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Big Boba Straw -->
+  <path d="M 50 5 L 50 110" stroke="#f43f5e" stroke-width="9" stroke-linecap="square"/>
+  
+  <!-- Cup Body -->
+  <path d="M 22 25 L 78 25 L 70 105 A 6 6 0 0 1 64 110 L 36 110 A 6 6 0 0 1 30 105 Z" fill="url(#bobaGlass)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+  
+  <!-- Milk Tea Liquid -->
+  <path d="M 25 38 L 75 38 L 69 103 C 69 106 66 108 63 108 L 37 108 C 34 108 31 106 31 103 Z" fill="url(#teaGrad)"/>
+
+  <!-- Cream Top -->
+  <path d="M 23 38 Q 35 32 50 38 Q 65 44 77 38 L 76 30 L 24 30 Z" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Boba Pearls -->
+  <circle cx="40" cy="98" r="5" fill="#1e1b4b"/>
+  <circle cx="52" cy="100" r="5.5" fill="#1e1b4b"/>
+  <circle cx="62" cy="96" r="4.5" fill="#1e1b4b"/>
+  <circle cx="45" cy="88" r="5" fill="#1e1b4b"/>
+  <circle cx="58" cy="89" r="4.8" fill="#1e1b4b"/>
+  <circle cx="35" cy="92" r="4" fill="#1e1b4b"/>
+</svg>

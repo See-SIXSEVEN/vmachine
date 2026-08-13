@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host Dashboard - Smart Vending Machine Logic Simulator</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/host.css">
+</head>
+<body>
+
+  <div class="host-wrapper">
+    <!-- Top Header Bar -->
+    <header class="host-header">
+      <div class="brand-title">
+        <span>🤖</span> Smart Vending <span>Simulator</span>
+      </div>
+
+      <div class="room-display-box">
+        <span class="room-label">ROOM CODE:</span>
+        <span class="room-code" id="host-room-code">----</span>
+      </div>
+
+      <div class="header-controls">
+        <button class="btn btn-secondary" id="btn-show-qr" title="แสดง QR Code">
+          📱 QR Code
+        </button>
+
+        <button class="btn btn-secondary" id="btn-students-list">
+          👥 <span id="connected-count">0</span> กลุ่ม
+        </button>
+
+        <button class="btn btn-secondary" id="btn-toggle-sound">
+          🔊 เสียง ON
+        </button>
+
+        <button class="btn btn-secondary" id="btn-speed-toggle">
+          ⚡ Speed: ปกติ
+        </button>
+
+        <button class="btn btn-secondary" id="btn-challenge-mode" style="border-color: var(--accent-purple); color: var(--accent-purple);">
+          🎯 Challenge Mode
+        </button>
+
+        <button class="btn btn-secondary" id="btn-demo-mode" style="border-color: var(--accent-orange); color: var(--accent-orange);">
+          🧪 Demo Presets
+        </button>
+
+        <button class="btn btn-secondary" id="btn-reset-round" style="border-color: var(--danger); color: var(--danger);">
+          🔄 Reset Round
+        </button>
+
+        <button class="btn btn-secondary" id="btn-fullscreen" title="Fullscreen">
+          🖥 Fullscreen
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Step Educational Concept Header -->
+    <div class="edu-flow-bar">
+      <div class="flow-step-card active" id="step-card-input">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <div class="step-title">INPUT (ข้อมูลเข้า)</div>
+          <div class="step-desc">เงินที่ใส่, สมาชิก (Boolean), สินค้าที่เลือก</div>
+        </div>
+      </div>
+
+      <div class="flow-step-card" id="step-card-condition">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <div class="step-title">CONDITION (เงื่อนไข)</div>
+          <div class="step-desc">ตรวจสอบ IF / AND / ELSE / TRUE / FALSE</div>
+        </div>
+      </div>
+
+      <div class="flow-step-card" id="step-card-output">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <div class="step-title">OUTPUT (ผลลัพธ์)</div>
+          <div class="step-desc">จ่ายสินค้า, เงินทอน, แสตมป์สะสม, สถานะ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Challenge Alert Bar (hidden by default) -->
+    <div id="active-challenge-bar" style="display: none; background: rgba(168, 85, 247, 0.15); border-bottom: 1px solid var(--accent-purple); padding: 8px 1.5rem; color: var(--accent-cyan); font-weight: 600; font-size: 0.9rem; align-items: center; justify-content: space-between;">
+      <div>
+        <span>🎯 โจทย์ปัจจุบัน: </span>
+        <strong id="active-challenge-title" style="color: #fff;">-</strong>
+        <span id="active-challenge-desc" style="color: var(--text-secondary); margin-left: 10px;">-</span>
+      </div>
+      <button class="btn btn-secondary" id="btn-clear-challenge" style="padding: 2px 10px; font-size: 0.8rem;">ยกเลิกโจทย์</button>
+    </div>
+
+    <!-- 3-Column Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- LEFT COLUMN: Condition Rules Board -->
+      <section class="rules-panel">
+        <div class="panel-header">
+          <span>📜 CONDITION RULES</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">เงื่อนไขในระบบ</span>
+        </div>
+
+        <!-- Rule 1: Orange Juice -->
+        <div class="rule-card" id="rule-card-orange">
+          <div class="rule-title">
+            <span>🍊 น้ำส้ม</span>
+            <span class="rule-price">15 บาท</span>
+          </div>
+          <div class="code-block">
+            <span class="keyword-if">IF</span> [สินค้า == น้ำส้ม]<br>
+            <span class="keyword-and">AND</span> [เงิน &gt;= 15 บาท]<br>
+            <span class="keyword-then">THEN</span> จ่ายน้ำส้ม + ทอนเงิน (เงิน - 15)
+          </div>
+        </div>
+
+        <!-- Rule 2: Bubble Tea -->
+        <div class="rule-card" id="rule-card-bubble">
+          <div class="rule-title">
+            <span>🧋 ชามุก (โบนัสสมาชิก)</span>
+            <span class="rule-price">20 บาท</span>
+          </div>
+          <div class="code-block">
+            <span class="keyword-if">IF</span> [สินค้า == ชามุก]<br>
+            <span class="keyword-and">AND</span> [เงิน &gt;= 20 บาท]<br>
+            <span class="keyword-then">THEN</span> จ่ายชามุก<br>
+            <span class="keyword-if">IF</span> [สมาชิก == TRUE] <span class="keyword-then">THEN</span> แสตมป์ +1
+          </div>
+        </div>
+
+        <!-- Rule 3: Coffee -->
+        <div class="rule-card" id="rule-card-coffee">
+          <div class="rule-title">
+            <span>☕ กาแฟ</span>
+            <span class="rule-price">25 บาท</span>
+          </div>
+          <div class="code-block">
+            <span class="keyword-if">IF</span> [สินค้า == กาแฟ]<br>
+            <span class="keyword-and">AND</span> [เงิน &gt;= 25 บาท]<br>
+            <span class="keyword-then">THEN</span> จ่ายกาแฟ + ทอนเงิน
+          </div>
+        </div>
+
+        <!-- Rule 4: Insufficient Money -->
+        <div class="rule-card" id="rule-card-error">
+          <div class="rule-title" style="color: var(--danger);">
+            <span>⚠️ เงินไม่เพียงพอ</span>
+          </div>
+          <div class="code-block">
+            <span class="keyword-if">IF</span> [เงิน &lt; ราคาสินค้า]<br>
+            <span class="keyword-then">THEN</span> ไม่จ่ายสินค้า + ไฟสีแดง<br>
+            <span class="keyword-else">ELSE</span> "จำนวนเงินไม่เพียงพอ"
+          </div>
+        </div>
+
+        <!-- Teacher Prompts Box -->
+        <div class="teacher-prompts-card">
+          <h5>💬 คำถามชวนคิดสำหรับผู้สอน</h5>
+          <p id="prompt-text">"ก่อนดู Output นักเรียนคิดว่าจะเกิดอะไรขึ้นกับ Input ชุดนี้?"</p>
+        </div>
+      </section>
+
+      <!-- CENTER COLUMN: Smart Vending Machine UI -->
+      <section class="machine-panel">
+        <div class="vending-machine-body">
+          
+          <!-- Machine Header Row & Ticker Screen -->
+          <div class="machine-header-row">
+            <div class="led-indicator idle" id="machine-led" title="LED Status Indicator"></div>
+            <div class="digital-screen">
+              <span id="digital-display-text">READY FOR INPUT</span>
+            </div>
+          </div>
+
+          <!-- Product Showcase Shelves -->
+          <div class="product-showcase">
+            <div class="showcase-slot" data-product-id="orange-juice">
+              <img src="/assets/products/orange-juice.svg" class="product-vector" alt="Orange Juice">
+              <span class="product-name-lbl">น้ำส้ม</span>
+              <span class="product-price-lbl">15฿</span>
+            </div>
+
+            <div class="showcase-slot" data-product-id="bubble-tea">
+              <img src="/assets/products/bubble-tea.svg" class="product-vector" alt="Bubble Tea">
+              <span class="product-name-lbl">ชามุก</span>
+              <span class="product-price-lbl">20฿</span>
+            </div>
+
+            <div class="showcase-slot" data-product-id="coffee">
+              <img src="/assets/products/coffee.svg" class="product-vector" alt="Coffee">
+              <span class="product-name-lbl">กาแฟ</span>
+              <span class="product-price-lbl">25฿</span>
+            </div>
+          </div>
+
+          <!-- Payment & Member Display Row -->
+          <div class="payment-status-row">
+            <div>
+              <span>INSERTED: </span>
+              <span class="inserted-money-display" id="m-inserted-money">0฿</span>
+            </div>
+            <div>
+              <span>MEMBER: </span>
+              <span class="member-flag-display" id="m-member-flag">FALSE</span>
+            </div>
+          </div>
+
+          <!-- Dispense Slot Trapdoor -->
+          <div class="dispense-slot" id="dispense-slot">
+            <div style="color: var(--text-muted); font-size: 0.8rem;">
+              [ ช่องรับสินค้า ]
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Output & Trace Monitor -->
+      <section class="output-panel">
+        <div class="panel-header">
+          <span>🔍 LOGIC TRACE & OUTPUT</span>
+          <span style="font-size: 0.8rem; color: var(--accent-cyan);" id="current-group-label">รอ Input...</span>
+        </div>
+
+        <!-- Input Monitor Display -->
+        <div class="rule-card" style="background: #080e1a;">
+          <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 4px;">📥 INPUT RECEIVED</div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-family: var(--font-mono); font-size: 0.85rem;" id="input-monitor-content">
+            <div>Money: <strong id="in-mon-money" style="color: var(--accent-orange);">-</strong></div>
+            <div>Member: <strong id="in-mon-member" style="color: var(--accent-purple);">-</strong></div>
+            <div>Item: <strong id="in-mon-item" style="color: var(--accent-cyan);">-</strong></div>
+          </div>
+        </div>
+
+        <!-- Condition Trace Scanner Board -->
+        <div class="trace-board" id="trace-board">
+          <div style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px;">⚙️ CONDITION EVALUATION</div>
+          
+          <div class="trace-item" id="trace-step-1">
+            <span>1. เลือกสินค้าถูกต้อง</span>
+            <span class="eval-res" id="trace-res-1">-</span>
+          </div>
+
+          <div class="trace-item" id="trace-step-2">
+            <span>2. จำนวนเงิน >= ราคา</span>
+            <span class="eval-res" id="trace-res-2">-</span>
+          </div>
+
+          <div class="trace-item" id="trace-step-3">
+            <span>3. สมาชิก == TRUE (แสตมป์)</span>
+            <span class="eval-res" id="trace-res-3">-</span>
+          </div>
+        </div>
+
+        <!-- Boolean Math Summary -->
+        <div class="math-summary-box" id="boolean-math-summary">
+          TRUE AND TRUE AND FALSE => FALSE
+        </div>
+
+        <!-- Final Output Result Box -->
+        <div class="result-card-box" id="result-card-box">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">📤 GENERATED OUTPUT</div>
+          
+          <div class="res-row">
+            <span>สินค้าที่ได้รับ:</span>
+            <span class="res-value" id="out-product-val" style="color: var(--accent-cyan); font-size: 1.1rem;">-</span>
+          </div>
+
+          <div class="res-row">
+            <span>เงินทอน:</span>
+            <span class="res-value" id="out-change-val" style="color: var(--accent-orange);">-</span>
+          </div>
+
+          <div class="res-row">
+            <span>แสตมป์สะสม:</span>
+            <span class="res-value" id="out-stamp-val" style="color: var(--accent-purple);">-</span>
+          </div>
+
+          <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-primary);" id="out-msg-val">
+            รอการส่ง Input จากนักเรียน...
+          </div>
+        </div>
+
+        <!-- Recent Attempts History Log -->
+        <div style="margin-top: 0.5rem;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">📜 RECENT ATTEMPTS</div>
+          <div id="recent-attempts-list" style="display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto;">
+            <div style="font-size: 0.78rem; color: var(--text-muted); text-align: center;">ยังไม่มีประวัติการส่ง Input</div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div class="join-modal-overlay" id="qr-modal">
+    <div class="join-modal" style="max-width: 480px;">
+      <button class="close-btn" id="btn-close-qr">&times;</button>
+      <div class="qr-modal-body">
+        <h3 style="color: var(--accent-cyan);">📱 สแกน QR Code เพื่อเข้าร่วม</h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">ให้นักเรียนใช้กล้องมือถือสแกนภาพด้านล่าง</p>
+        
+        <canvas id="qrcode-canvas"></canvas>
+
+        <div style="margin-top: 10px; width: 100%;">
+          <div style="font-size: 0.85rem; color: var(--text-muted);">หรือเข้าผ่าน URL:</div>
+          <input type="text" id="join-url-input" class="form-input" readonly style="text-align: center; font-family: var(--font-mono); font-size: 0.85rem; margin-top: 4px;">
+        </div>
+
+        <button class="btn btn-primary" id="btn-copy-link" style="width: 100%; margin-top: 10px;">
+          📋 คัดลอกลิงก์เข้าร่วม
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connected Students Modal -->
+  <div class="join-modal-overlay" id="students-modal">
+    <div class="join-modal">
+      <button class="close-btn" id="btn-close-students">&times;</button>
+      <h3 style="color: var(--accent-cyan); margin-bottom: 1rem;">👥 รายชื่อกลุ่มที่เชื่อมต่อ (<span id="modal-students-count">0</span>)</h3>
+      <div id="students-list-container" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+        <div style="color: var(--text-muted); text-align: center;">ยังไม่มีกลุ่มเชื่อมต่อ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Challenge Selector Modal -->
+  <div class="join-modal-overlay" id="challenge-modal">
+    <div class="join-modal" style="max-width: 520px;">
+      <button class="close-btn" id="btn-close-challenge">&times;</button>
+      <h3 style="color: var(--accent-purple); margin-bottom: 1rem;">🎯 เลือกโจทย์สำหรับชั้นเรียน</h3>
+      
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn btn-secondary challenge-opt-btn" data-challenge-id="ch-1" style="text-align: left; justify-content: flex-start;">
+          <div>
+            <strong>Challenge 01:</strong> ชามุก + แสตมป์สะสม 1 ดวง
+          </div>
+        </button>
+
+        <button class="btn btn-secondary challenge-opt-btn" data-challenge-id="ch-2" style="text-align: left; justify-content: flex-start;">
+          <div>
+            <strong>Challenge 02:</strong> น้ำส้ม + เงินทอน 5 บาท
+          </div>
+        </button>
+
+        <button class="btn btn-secondary challenge-opt-btn" data-challenge-id="ch-3" style="text-align: left; justify-content: flex-start;">
+          <div>
+            <strong>Challenge 03:</strong> ทำให้เครื่องขึ้น "เงินไม่เพียงพอ" (กาแฟ)
+          </div>
+        </button>
+
+        <button class="btn btn-secondary challenge-opt-btn" data-challenge-id="ch-4" style="text-align: left; justify-content: flex-start;">
+          <div>
+            <strong>Challenge 04:</strong> ซื้อชามุกสำเร็จ แต่ไม่ได้รับแสตมป์
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Presets Drawer Modal -->
+  <div class="join-modal-overlay" id="demo-modal">
+    <div class="join-modal" style="max-width: 500px;">
+      <button class="close-btn" id="btn-close-demo">&times;</button>
+      <h3 style="color: var(--accent-orange); margin-bottom: 1rem;">🧪 Demo Presets (สาธิตโดยไม่ต้องใช้มือถือ)</h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button class="btn btn-secondary demo-preset-btn" data-demo-id="demo-1">
+          🍊 Demo 1: น้ำส้ม (15฿)
+        </button>
+        <button class="btn btn-secondary demo-preset-btn" data-demo-id="demo-2">
+          🧋 Demo 2: ชามุก + แสตมป์
+        </button>
+        <button class="btn btn-secondary demo-preset-btn" data-demo-id="demo-3">
+          🧋 Demo 3: ชามุก ไม่มีแสตมป์
+        </button>
+        <button class="btn btn-secondary demo-preset-btn" data-demo-id="demo-4">
+          ☕ Demo 4: เงินไม่พอ (15฿)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

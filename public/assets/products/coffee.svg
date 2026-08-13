@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="100" height="120">
+  <defs>
+    <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="sleeveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Steam Waves -->
+  <path d="M 40 20 Q 45 10 40 0" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 50 18 Q 55 8 50 -2" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 60 22 Q 65 12 60 2" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Coffee Lid -->
+  <path d="M 22 28 L 78 28 L 74 20 L 26 20 Z" fill="#0f172a"/>
+  <rect x="20" y="27" width="60" height="5" rx="2" fill="#1e293b"/>
+
+  <!-- Cup Body -->
+  <path d="M 24 32 L 76 32 L 68 108 A 4 4 0 0 1 64 112 L 36 112 A 4 4 0 0 1 32 108 Z" fill="url(#cupGrad)"/>
+
+  <!-- Cardboard Sleeve -->
+  <path d="M 27 55 L 73 55 L 70 85 L 30 85 Z" fill="url(#sleeveGrad)"/>
+  
+  <!-- Coffee Bean Logo on Sleeve -->
+  <ellipse cx="50" cy="70" rx="8" ry="6" fill="#fef3c7"/>
+  <path d="M 50 64 Q 46 70 50 76" stroke="#78350f" stroke-width="1.5" fill="none"/>
+</svg>

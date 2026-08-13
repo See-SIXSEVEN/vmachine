@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Student Controller - Smart Vending Machine</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/student.css">
+</head>
+<body>
+
+  <main class="student-wrapper">
+    
+    <!-- Student Header Bar -->
+    <header class="student-header">
+      <div class="student-info">
+        <h4 id="st-group-name">กลุ่ม: -</h4>
+        <p>ห้อง: <strong id="st-room-code" style="color: var(--accent-cyan);">----</strong></p>
+      </div>
+
+      <div class="status-pill connected" id="st-socket-status">
+        🟢 Connected
+      </div>
+    </header>
+
+    <!-- Active Challenge Banner -->
+    <div class="challenge-banner" id="st-challenge-banner" style="display: none;">
+      <h5>🎯 CURRENT CHALLENGE</h5>
+      <p id="st-challenge-text">-</p>
+    </div>
+
+    <!-- Input Control Form Card -->
+    <section class="input-section-card">
+      <div class="section-label">
+        <span>STEP 1 — INPUT (ข้อมูลเข้า)</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">กำหนดข้อมูลส่งเข้าตู้</span>
+      </div>
+
+      <!-- Input A: Money Presets -->
+      <div>
+        <div class="sub-label">💵 จำนวนเงินที่ใส่:</div>
+        <div class="money-grid">
+          <button type="button" class="money-btn" data-money="10">10฿</button>
+          <button type="button" class="money-btn selected" data-money="15">15฿</button>
+          <button type="button" class="money-btn" data-money="20">20฿</button>
+          <button type="button" class="money-btn" data-money="25">25฿</button>
+          <button type="button" class="money-btn" data-money="30">30฿</button>
+          <button type="button" class="money-btn" data-money="40">40฿</button>
+          <button type="button" class="money-btn" data-money="50">50฿</button>
+        </div>
+      </div>
+
+      <!-- Input B: Member Boolean Toggle -->
+      <div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">⭐ สถานะสมาชิก (Member)</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Boolean Input (TRUE / FALSE)</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="boolean-badge false" id="member-boolean-badge">FALSE</span>
+            <label class="switch">
+              <input type="checkbox" id="member-toggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input C: Product Selection -->
+      <div>
+        <div class="sub-label">🥤 เลือกสินค้า:</div>
+        <div class="product-options-grid">
+          
+          <div class="student-prod-card selected" data-product-id="orange-juice">
+            <img src="/assets/products/orange-juice.svg" style="width: 48px; height: 58px;" alt="Orange Juice">
+            <span class="prod-title">น้ำส้ม</span>
+            <span class="prod-price">15฿</span>
+          </div>
+
+          <div class="student-prod-card" data-product-id="bubble-tea">
+            <img src="/assets/products/bubble-tea.svg" style="width: 48px; height: 58px;" alt="Bubble Tea">
+            <span class="prod-title">ชามุก</span>
+            <span class="prod-price">20฿</span>
+          </div>
+
+          <div class="student-prod-card" data-product-id="coffee">
+            <img src="/assets/products/coffee.svg" style="width: 48px; height: 58px;" alt="Coffee">
+            <span class="prod-title">กาแฟ</span>
+            <span class="prod-price">25฿</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Input Preview Card -->
+      <div class="input-preview-box">
+        <div style="font-size: 0.78rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 4px;">🔍 INPUT PREVIEW</div>
+        <div class="preview-row">
+          <span>Money (จำนวนเงิน):</span>
+          <span id="pv-money">15 บาท</span>
+        </div>
+        <div class="preview-row">
+          <span>Member (สมาชิก):</span>
+          <span id="pv-member" style="color: var(--danger);">FALSE</span>
+        </div>
+        <div class="preview-row">
+          <span>Product (สินค้า):</span>
+          <span id="pv-product">น้ำส้ม</span>
+        </div>
+      </div>
+
+      <!-- Send Action Button -->
+      <button class="btn btn-primary send-btn" id="btn-send-input">
+        🚀 ส่ง INPUT ไปที่ตู้ขายสินค้า
+      </button>
+    </section>
+
+    <!-- Student Result Feedback Drawer -->
+    <section class="student-result-card" id="student-result-card">
+      <div style="font-size: 0.9rem; font-weight: 800; color: var(--accent-cyan); display: flex; align-items: center; justify-content: space-between;">
+        <span>📤 OUTPUT ผลลัพธ์จากตู้</span>
+        <span id="st-res-badge" class="badge badge-success">SUCCESS</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); padding: 10px; border-radius: var(--radius-sm);">
+        <span id="st-res-icon" style="font-size: 2.2rem;">🍊</span>
+        <div>
+          <div id="st-res-name" style="font-weight: 800; font-size: 1.1rem; color: var(--text-primary);">น้ำส้ม</div>
+          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-orange);">
+            เงินทอน: <span id="st-res-change">0</span> บาท
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;" id="st-res-msg">
+        ซื้อสินค้าสำเร็จ!
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>

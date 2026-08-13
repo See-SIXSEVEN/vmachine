@@ -1,0 +1,494 @@
+/* Host / Teacher Dashboard Styling */
+
+.host-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+}
+
+/* Host Header Bar */
+.host-header {
+  height: 64px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 10;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.brand-title span {
+  color: var(--accent-cyan);
+}
+
+.room-display-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 242, 254, 0.1);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  padding: 6px 16px;
+  border-radius: var(--radius-md);
+}
+
+.room-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.room-code {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 3-Step Educational Concept Bar */
+.edu-flow-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(15, 23, 42, 0.6);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.flow-step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all var(--transition-normal);
+}
+
+.flow-step-card.active {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+  background: var(--bg-card-hover);
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.flow-step-card.active .step-num {
+  background: var(--accent-cyan);
+  color: #040914;
+}
+
+.step-text .step-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.step-text .step-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Dashboard 3-Column Main Grid */
+.dashboard-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 340px 1fr 380px;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  overflow: hidden;
+}
+
+/* Left Column: Condition Rules Board */
+.rules-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.panel-header {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.rule-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  transition: all var(--transition-fast);
+}
+
+.rule-card.highlighted {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.rule-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rule-price {
+  font-family: var(--font-mono);
+  color: var(--accent-orange);
+  font-size: 0.9rem;
+}
+
+.code-block {
+  background: #060a14;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #d1d5db;
+}
+
+.keyword-if { color: #f472b6; font-weight: 700; }
+.keyword-and { color: #38bdf8; font-weight: 700; }
+.keyword-then { color: #4ade80; font-weight: 700; }
+.keyword-else { color: #fb7185; font-weight: 700; }
+
+/* Center Column: Smart Vending Machine UI */
+.machine-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.vending-machine-body {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  background: linear-gradient(180deg, #1b263b 0%, #0d1527 100%);
+  border: 2px solid #2e3d5c;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+/* Machine Top Status Header & Digital Matrix Display */
+.machine-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.led-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #475569;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  transition: all var(--transition-fast);
+}
+
+.led-indicator.idle { background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); }
+.led-indicator.processing { background: var(--accent-orange); box-shadow: 0 0 12px var(--accent-orange); }
+.led-indicator.success { background: var(--success); box-shadow: 0 0 12px var(--success); }
+.led-indicator.error { background: var(--danger); box-shadow: 0 0 12px var(--danger); }
+
+.digital-screen {
+  flex: 1;
+  margin-left: 12px;
+  background: #040812;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Machine Showcase Showcase Shelves */
+.product-showcase {
+  flex: 1;
+  background: rgba(4, 8, 18, 0.8);
+  border: 1px solid #1e2d4a;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+.showcase-slot {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.showcase-slot.selected {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+  background: rgba(0, 242, 254, 0.08);
+}
+
+.product-vector {
+  font-size: 2.4rem;
+  margin-bottom: 4px;
+  transition: transform var(--transition-normal);
+}
+
+.product-name-lbl {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.product-price-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-orange);
+}
+
+/* Machine Coin & Payment Row */
+.payment-status-row {
+  background: #090e1c;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.inserted-money-display {
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.member-flag-display {
+  color: var(--accent-purple);
+  font-weight: 700;
+}
+
+/* Dispense Trapdoor Slot */
+.dispense-slot {
+  height: 70px;
+  background: #03060f;
+  border: 2px solid #1e293b;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 8px 12px rgba(0, 0, 0, 0.9);
+}
+
+.dispense-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--accent-cyan);
+  border-radius: var(--radius-sm);
+  animation: dropItem 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dispense-item .item-icon { font-size: 1.8rem; }
+.dispense-item .item-name { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+
+/* Right Column: Trace & Output Monitor */
+.output-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+/* Condition Scanner Board */
+.trace-board {
+  background: #060a14;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.trace-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  border-left: 3px solid transparent;
+}
+
+.trace-item.scanned {
+  background: rgba(0, 242, 254, 0.08);
+}
+
+.trace-item.pass {
+  border-left-color: var(--success);
+}
+
+.trace-item.fail {
+  border-left-color: var(--danger);
+}
+
+.eval-res {
+  font-weight: 800;
+}
+.eval-res.true { color: var(--success); }
+.eval-res.false { color: var(--danger); }
+
+/* Math Summary Box */
+.math-summary-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  text-align: center;
+}
+
+/* Output Cards */
+.result-card-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-card-box.success {
+  border-color: var(--success);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+.result-card-box.error {
+  border-color: var(--danger);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+}
+
+.res-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.res-value {
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+/* QR Modal & Drawers */
+.qr-modal-body {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+#qrcode-canvas {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  max-width: 240px;
+}
+
+.teacher-prompts-card {
+  background: rgba(255, 159, 67, 0.08);
+  border: 1px solid rgba(255, 159, 67, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.teacher-prompts-card h5 {
+  color: var(--accent-orange);
+  margin-bottom: 4px;
+}

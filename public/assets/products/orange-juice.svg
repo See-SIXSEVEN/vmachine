@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="100" height="120">
+  <defs>
+    <linearGradient id="juiceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9f43"/>
+      <stop offset="100%" stop-color="#ee5253"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.4)"/>
+      <stop offset="20%" stop-color="rgba(255,255,255,0.1)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.2)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Straw -->
+  <path d="M 55 10 L 68 25 L 62 105" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" fill="none"/>
+  
+  <!-- Glass Container -->
+  <path d="M 25 30 L 75 30 L 68 105 A 6 6 0 0 1 62 110 L 38 110 A 6 6 0 0 1 32 105 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+  
+  <!-- Orange Juice Liquid -->
+  <path d="M 28 45 L 72 45 L 67 103 C 67 106 64 108 61 108 L 39 108 C 36 108 33 106 33 103 Z" fill="url(#juiceGrad)"/>
+
+  <!-- Orange Slice Slice Deco -->
+  <circle cx="32" cy="35" r="14" fill="#ff9f43" stroke="#fff" stroke-width="2"/>
+  <circle cx="32" cy="35" r="10" fill="#ffa801"/>
+  <path d="M 32 25 L 32 45 M 22 35 L 42 35" stroke="#fff" stroke-width="1.5"/>
+
+  <!-- Bubbles -->
+  <circle cx="45" cy="80" r="3" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="55" cy="65" r="2" fill="rgba(255,255,255,0.6)"/>
+  <circle cx="42" cy="95" r="2.5" fill="rgba(255,255,255,0.6)"/>
+</svg>

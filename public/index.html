@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Vending Machine - Logic Simulator</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+
+  <main class="landing-container">
+    <header class="landing-hero">
+      <div class="hero-badge">
+        <span>🤖</span> Educational Computer Science Simulator
+      </div>
+      <h1 class="hero-title">SMART VENDING MACHINE</h1>
+      <h2 class="hero-subtitle">Logic Simulator</h2>
+      <p class="hero-desc">
+        เรียนรู้การทำงานของโปรแกรมผ่านตู้ขายของอัจฉริยะ เชื่อมโยงความสัมพันธ์ระหว่าง
+      </p>
+
+      <div class="concept-flow">
+        <div class="flow-pill input">INPUT (ข้อมูลเข้า)</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-pill condition">CONDITION (เงื่อนไข)</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-pill output">OUTPUT (ผลลัพธ์)</div>
+      </div>
+    </header>
+
+    <div class="role-cards-grid">
+      <!-- Teacher / Host Card -->
+      <div class="role-card" id="btn-open-host">
+        <div class="role-icon">👨‍🏫</div>
+        <h3 class="role-title">เริ่มห้องเรียน (Teacher / Host)</h3>
+        <p class="role-desc">สร้างห้องเรียน เปิดหน้าจอ Host Dashboard สำหรับฉายขึ้น Projector หรือ Smart TV หน้าห้อง</p>
+        <button class="btn btn-primary" style="width: 100%;">
+          เปิดห้องเรียนใหม่ ➔
+        </button>
+      </div>
+
+      <!-- Student Card -->
+      <div class="role-card" id="btn-open-student-modal">
+        <div class="role-icon">📱</div>
+        <h3 class="role-title">เข้าร่วมกิจกรรม (Student)</h3>
+        <p class="role-desc">ใช้อุปกรณ์มือถือสแกน QR Code หรือกรอก Room Code เพื่อส่ง Input เข้าตู้ขายสินค้าแบบ Real-time</p>
+        <button class="btn btn-secondary" style="width: 100%;">
+          เข้าร่วมห้องเรียน ➔
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Student Join Modal -->
+  <div class="join-modal-overlay" id="join-modal">
+    <div class="join-modal">
+      <button class="close-btn" id="btn-close-modal">&times;</button>
+      <h3 style="margin-bottom: 1rem; color: var(--accent-cyan); text-align: center;">📱 เข้าร่วมห้องเรียน</h3>
+      
+      <form id="join-form">
+        <div class="form-group">
+          <label for="room-code-input">รหัสห้อง (Room Code)</label>
+          <input type="text" id="room-code-input" class="form-input code-input" placeholder="A27F" maxlength="4" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="group-name-input">ชื่อกลุ่ม / ชื่อผู้เรียน</label>
+          <input type="text" id="group-name-input" class="form-input" placeholder="เช่น กลุ่ม 1 หรือ Logic Master" maxlength="30" required autocomplete="off">
+        </div>
+
+        <div id="join-error" class="error-msg"></div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; height: 50px;">
+          เข้าสู่ห้อง 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>
